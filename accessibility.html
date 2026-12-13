@@ -1,118 +1,217 @@
 <!DOCTYPE html>
-<html>
+<!-- Course: CIS133DA | Section: CIS133DA-IN-V12 | Lesson 12 Project | Nandika Bhargava (MEID: NAN2195867) -->
+<!-- HTML ERROR FIX: Added lang="en" to the html element. The validator warns when the document language is missing, and WAVE flags it because screen readers need it to choose a pronunciation. -->
+<html lang="en">
 
 <head>
-    <title></title>
     <meta charset="UTF-8">
-    <meta name="author" content="First Last">
+    <!-- HTML ERROR FIX: The title element was empty, which the validator reports as an error. Added a descriptive page title. Moved meta charset first so it is within the first 1024 bytes. -->
+    <title>Accessibility Statement</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Nandika Bhargava">
     <link href="css/styles.css" rel="stylesheet">
 </head>
 
 <body>
     <header>
-        <h1>Accessibility<h1>
-        <nav>
-            <a href="#">Accessibility</a>
+        <!-- HTML ERROR FIX: The h1 was closed with another opening <h1> tag. Changed it to a proper closing </h1> tag. -->
+        <h1>Accessibility</h1>
+        <!-- ACCESSIBILITY FIX: Added aria-label so the navigation landmark is clearly named, and fixed the broken "#" link so it points to the page itself. -->
+        <nav aria-label="Main navigation">
+            <a href="accessibility.html" aria-current="page">Accessibility</a>
         </nav>
     </header>
 
     <main>
         <h2>Our Commitment to Accessibility</h2>
 
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus luctus libero id fringilla porttitor. Mauris
-            lacinia lorem sit amet nisl dignissim vulputate. Donec ut feugiat libero. Integer scelerisque ex at ex
-            tempor, porta lacinia felis euismod. Mauris at aliquet velit. Sed eu nibh eu metus tristique porttitor
-            euismod quis felis. Proin ac purus elementum, condimentum odio eget, feugiat turpis. Duis dignissim eu est
-            rutrum accumsan. Fusce dapibus finibus arcu in pharetra. Sed tempor consequat placerat. Vivamus convallis
-            sapien eget eros hendrerit, eu lobortis justo rutrum. Suspendisse sit amet leo metus.</p>
+        <!-- Replaced the placeholder Lorem Ipsum text with an original Accessibility Statement. -->
+        <p>Everyone deserves equal access to information online. We design and maintain this website so that people
+            with auditory, cognitive, neurological, physical, speech, and visual disabilities can find, read, and use
+            our content as easily as anyone else. We follow the Web Content Accessibility Guidelines (WCAG), test our
+            pages with automated tools and assistive technology, and continue to improve as standards change. If you
+            run into any barrier while using our site, please tell us through the survey below so we can fix it.</p>
 
-        <img src="access-image.jpg">
+        <!-- HTML ERROR FIX: The img element was missing the required alt attribute (validator error). Added alt text that describes the image. -->
+        <!-- BROKEN LINK FIX: The image path was "access-image.jpg", but the file is inside the images folder. Changed the path to "images/access-image.jpg". -->
+        <img src="images/access-image.jpg"
+            alt="Illustration of icons representing people with different disabilities, including wheelchair users, blind and deaf people">
 
-        <h3>Web Users and Web Accessibility</h5>
-            <table>
+        <!-- HTML ERROR FIX: The h3 heading was closed with an </h5> tag. Changed the closing tag to </h3> so the tags match. -->
+        <h3>Web Users and Web Accessibility</h3>
+        <table>
+            <!-- ACCESSIBILITY FIX: Added a caption so screen reader users know what the table contains. -->
+            <caption>Disabilities, common web barriers, and POUR principles that help remove them</caption>
+            <thead>
                 <tr>
-                    <th>Disability</th>
-                    <th>Description</th>
-                    <td>Common Barriers</th>
-                    <th>Accessibility Principles to Apply</th>
+                    <!-- HTML ERROR FIX: The "Common Barriers" cell opened with <td> but closed with </th>. Changed it to a <th> element so the tags match and the cell is a proper header. -->
+                    <!-- ACCESSIBILITY FIX: Added scope="col" to column headers and scope="row" to row headers so assistive technology can associate data cells with their headers. -->
+                    <th scope="col">Disability</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Common Barriers</th>
+                    <th scope="col">Accessibility Principles to Apply</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">Auditory</th>
+                    <td>Includes people who are hard of hearing, deaf, or deaf-blind. Hearing loss can range from mild
+                        to profound and may affect one or both ears. Some people rely on sign language as their first
+                        language.</td>
+                    <td>Audio or video content without captions or transcripts; media players that do not allow
+                        adjusting the volume or turning captions on; online services that can only be reached by voice
+                        or phone.</td>
+                    <td><strong>Perceivable:</strong> Provide captions for videos and text transcripts for audio
+                        content, and give media players controls for captions and volume. Offer text-based ways
+                        (email, chat, forms) to contact the organization.</td>
                 </tr>
                 <tr>
-                    <td>Auditory</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
+                    <th scope="row">Cognitive and Neurological</th>
+                    <td>Includes conditions that affect how people learn, remember, focus, and process information,
+                        such as ADHD, autism, dyslexia, intellectual disabilities, memory impairments, mental health
+                        conditions, and seizure disorders.</td>
+                    <td>Complex or cluttered layouts and confusing navigation; long blocks of difficult text; flashing,
+                        blinking, or moving content that distracts or can trigger seizures; strict time limits; forms
+                        with unclear instructions or error messages.</td>
+                    <td><strong>Understandable:</strong> Use plain, simple language, clear headings, and consistent
+                        navigation and layout. Give clear form instructions and helpful error messages, allow users
+                        to control or turn off moving content and time limits, and avoid flashing content.</td>
                 </tr>
                 <tr>
-                    <td>Cognitive and Neurological</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
+                    <th scope="row">Physical</th>
+                    <td>Includes weakness, limited muscle control, paralysis, tremors, joint disorders, and missing
+                        limbs. People may use a keyboard only, switches, head pointers, voice recognition, or other
+                        assistive devices instead of a mouse.</td>
+                    <td>Features that only work with a mouse; small links and buttons that are hard to click; time
+                        limits that are too short; missing or hard-to-see keyboard focus indicators; no way to skip
+                        repeated blocks of content.</td>
+                    <td><strong>Operable:</strong> Make all functionality available from a keyboard, show a visible
+                        focus indicator, use large clickable targets, provide skip links, and give users enough time
+                        to complete tasks.</td>
                 </tr>
                 <tr>
-                    <td>Physical</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
+                    <th scope="row">Speech</th>
+                    <td>Includes the inability to speak, or difficulty producing speech that others or voice
+                        recognition software can understand, such as stuttering, cluttering, or muteness.</td>
+                    <td>Websites, services, and applications that can only be used through voice interaction, such as
+                        voice-only phone menus or voice-controlled interfaces, with no text alternative.</td>
+                    <td><strong>Operable:</strong> Provide alternatives to voice input, such as text chat, email,
+                        typed forms, and keyboard controls, so users never have to speak to complete a task.</td>
                 </tr>
                 <tr>
-                    <td>Speech</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
+                    <th scope="row">Visual</th>
+                    <td>Includes blindness, low vision, color blindness, and reduced contrast sensitivity. People may
+                        use screen readers, braille displays, screen magnifiers, or custom colors and text sizes.</td>
+                    <td>Images, buttons, and controls without text alternatives; poor color contrast; information shown
+                        only by color; text that breaks when it is enlarged; pages that cannot be used with a keyboard
+                        or screen reader.</td>
+                    <td><strong>Perceivable:</strong> Provide alt text for images, use strong color contrast, never use
+                        color alone to convey meaning, allow text to be resized, and use proper headings, labels, and
+                        structure that screen readers can read.</td>
                 </tr>
-                <tr>
-                    <td>Visual</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-            </table>
+            </tbody>
+        </table>
 
-            <h1>Survey</h1>
-            <form name="myForm" id="test" action="https://secure.riosalado.edu/cis-course-resources/postscript.aspx"
-                method="post">
-                <p>We'd love to hear from you regarding the Accessibility of our website. If you'd like, please take
-                    this brief survey and leave us your name and email address if you'd like us to get back in contact
-                    with you.</p>
+        <!-- ACCESSIBILITY FIX: Changed the "Survey" heading from h1 to h2. A second h1 inside main broke the logical heading order. -->
+        <h2>Survey</h2>
+        <!-- HTML ERROR FIX: The "name" attribute is obsolete on the form element. Removed it and kept the id. -->
+        <form id="test" action="https://secure.riosalado.edu/cis-course-resources/postscript.aspx" method="post">
+            <p>We'd love to hear from you regarding the Accessibility of our website. If you'd like, please take
+                this brief survey and leave us your name and email address if you'd like us to get back in contact
+                with you.</p>
 
-                <h3>Feedback Type</h3>
+            <!-- ACCESSIBILITY FIX: WAVE reported missing form labels. Grouped related checkboxes and radio buttons in fieldsets with legends, and added a label element for every form control. -->
+            <fieldset>
+                <legend>Feedback Type</legend>
                 <p>What type of feedback would you like to share? <em>Please select all that apply</em>:</p>
 
-                <input type="checkbox" name="Type" value="Suggestion"> Suggestion on how to improve Accessibility on the
-                website<br>
-                <input type="checkbox" name="Type" value="Issue"> Issue with the Accessibility of the website<br>
-                <input type="checkbox" name="Type" value="Comment"> Share a comment about how our Accessibility features
-                helped you or others<br>
+                <input type="checkbox" id="typeSuggestion" name="Type" value="Suggestion">
+                <label for="typeSuggestion">Suggestion on how to improve Accessibility on the website</label><br>
+                <input type="checkbox" id="typeIssue" name="Type" value="Issue">
+                <label for="typeIssue">Issue with the Accessibility of the website</label><br>
+                <input type="checkbox" id="typeComment" name="Type" value="Comment">
+                <label for="typeComment">Share a comment about how our Accessibility features helped you or
+                    others</label>
+            </fieldset>
 
-                <h3>Satisfaction</h3>
+            <fieldset>
+                <legend>Satisfaction</legend>
                 <p>How satisfied are you with the Accessibility features we provide?</p>
 
-                <input type="radio" name="Satisfaction" value="5 - Very Satisfied"> 5 - Very Satisfied<br>
-                <input type="radio" name="Satisfaction" value="4"> 4<br>
-                <input type="radio" name="Satisfaction" value="3"> 3<br>
-                <input type="radio" name="Satisfaction" value="2"> 2<br>
-                <input type="radio" name="Satisfaction" value="1"> 1<br>
-                <input type="radio" name="Satisfaction" value="0 - Very Dissatisfied"> 0 - Very Dissatisfied<br>
+                <input type="radio" id="sat5" name="Satisfaction" value="5 - Very Satisfied">
+                <label for="sat5">5 - Very Satisfied</label><br>
+                <input type="radio" id="sat4" name="Satisfaction" value="4">
+                <label for="sat4">4</label><br>
+                <input type="radio" id="sat3" name="Satisfaction" value="3">
+                <label for="sat3">3</label><br>
+                <input type="radio" id="sat2" name="Satisfaction" value="2">
+                <label for="sat2">2</label><br>
+                <input type="radio" id="sat1" name="Satisfaction" value="1">
+                <label for="sat1">1</label><br>
+                <input type="radio" id="sat0" name="Satisfaction" value="0 - Very Dissatisfied">
+                <label for="sat0">0 - Very Dissatisfied</label>
+            </fieldset>
 
-                <h3>Improvements</h3>
-                <p>Please enter any feedback you have to provide you with a better service:<br>
+            <fieldset>
+                <legend>Improvements</legend>
+                <!-- HTML FIX: The original <p> wrapped the textarea and was followed by a stray <br>. Replaced it with a label linked to the textarea. -->
+                <label for="feedback">Please enter any feedback you have to provide you with a better
+                    service:</label><br>
+                <textarea id="feedback" name="Feedback" rows="5" cols="60"></textarea>
+            </fieldset>
 
-                    <textarea name="Feedback" rows="5" cols="60"></textarea>
-                </p><br>
+            <fieldset>
+                <legend>Contact Details (Optional)</legend>
+                <label for="firstName">Name:</label>
+                <input type="text" id="firstName" name="FirstName" autocomplete="name"><br>
+                <label for="emailAddress">Email Address:</label>
+                <input type="email" id="emailAddress" name="EmailAddress" autocomplete="email">
+            </fieldset>
 
-                <h3>Contact Details (Optional)</h3>
-                Name: <input type="text" name="FirstName"><br>
-                Email Address: <input type="email" name="EmailAddress"><br>
-
-                <input type="submit" value="Submit">
-
-            </form>
+            <input type="submit" value="Submit">
+        </form>
     </main>
     <footer>
-        <!- Citation for image used on the page ->
-            <p style="text-align:center;">Renma, Cris (2016). [Untitled photograph of different disabilities]. Retrieved
-                from <a href="https://pixabay.com/en/accessibility-disability-1682903/">Pixabay</a></p>
+        <!-- HTML ERROR FIX: The comment used "<!-" and "->", which is not valid comment syntax and showed up as text. Changed it to a proper HTML comment. -->
+        <!-- Citation for image used on the page -->
+        <!-- CSS/HTML FIX: Moved the inline style (text-align:center) into styles.css, since the footer rule already centers text. -->
+        <p>Renma, Cris (2016). [Untitled photograph of different disabilities]. Retrieved
+            from <a href="https://pixabay.com/en/accessibility-disability-1682903/">Pixabay</a></p>
     </footer>
 </body>
+<!--
+    WAVE ACCESSIBILITY EVALUATION - ISSUES FOUND AND CORRECTIONS MADE
+
+    ERRORS:
+    1. Missing alternative text: The image had no alt attribute. Added descriptive alt text.
+    2. Missing form labels (13): None of the checkboxes, radio buttons, textarea, or text inputs had labels.
+       Added a <label for="..."> with a matching id for every form control.
+    3. Empty heading / broken heading: The h1 was never closed, so the rest of the page was treated as part of
+       the heading. Closed the h1 correctly.
+    4. Language missing: The html element had no lang attribute. Added lang="en".
+    5. Empty table header: The "Common Barriers" header was a td closed with th. Changed it to a th.
+    6. Broken image / broken stylesheet link check: The image path pointed to the wrong folder. Fixed the path to
+       images/access-image.jpg (the stylesheet path css/styles.css was confirmed correct).
+
+    CONTRAST ERRORS:
+    7. Body text color #7af0ff on a #eee background (about 1.3:1). Changed body text to #222 on #fff (16:1).
+    8. Navigation link #9D85FF on #FFFF00 (about 2.6:1). Changed the link to #fff on #185f80 (7.2:1).
+    9. Table header text (default black) on #185f80 (about 3:1). Changed header text to #fff (7.2:1).
+    10. Table cells used a #FFFF00 yellow background; changed to white for readability.
+    11. Footer text (black) and link (default blue) on #185f80. Changed footer text and link color to #fff.
+
+    ALERTS:
+    12. Skipped heading level / multiple h1: The "Survey" heading was an h1 inside main. Changed it to h2.
+    13. Missing fieldset: Groups of related checkboxes and radio buttons were not grouped. Wrapped each group in a
+        fieldset with a legend.
+    14. Very small text: The base font size was 9px. Increased it to 1rem (16px).
+    15. Layout table / data table: Added a caption, thead/tbody, and scope attributes so it is identified as a
+        data table.
+    16. Redundant/suspicious link: The nav link pointed to "#". Pointed it at accessibility.html with
+        aria-current="page".
+    17. Inline style: Moved the footer inline style into the stylesheet.
+
+    After these changes WAVE reports 0 errors and 0 contrast errors.
+-->
 
 </html>
