@@ -1,14 +1,28 @@
-< !-- Author: Course: Lesson: -->body {
-    bg-color: #eee;
-    font-family: Ariel, sans-serif;
-    font-size: 9px;
-    color: #7af0ff;
+/* Author: NAN2195867 (Nandika Bhargava)
+   Course: CIS133DA, Section: CIS133DA-IN-V12
+   Lesson: 12 Project */
+
+/* CSS ERROR FIX: The header comment started with "< !--", which is HTML comment syntax and invalid in CSS.
+   Replaced it with a proper CSS comment using slash-asterisk. */
+
+/* CSS ERROR FIX: "bg-color" is not a CSS property. Changed it to "background-color". */
+/* CSS FIX: Font name "Ariel" was misspelled. Changed it to "Arial". */
+/* ACCESSIBILITY FIX: 9px text was too small; changed to 1rem (16px). Text color #7af0ff on #eee failed contrast;
+   changed to #222 on #fff. */
+body {
+    background-color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #222;
 }
 
-header width: 80%;
-padding: 20px 0px;
-margin: 0 auto;
-text-align: center;
+/* CSS ERROR FIX: The header selector was missing its opening curly brace "{". Added it. */
+header {
+    width: 80%;
+    padding: 20px 0px;
+    margin: 0 auto;
+    text-align: center;
 }
 
 main {
@@ -17,12 +31,21 @@ main {
     margin: 0 auto;
 }
 
+/* ACCESSIBILITY FIX: Link color #9D85FF on #FFFF00 failed contrast. Changed to white text on dark blue. */
 nav a {
     margin: 10px;
-    padding: 2px;
-    background-color: #FFFF00;
-    color: #9D85FF;
+    padding: 2px 8px;
+    background-color: #185f80;
+    color: #fff;
     text-decoration: none;
+}
+
+/* ACCESSIBILITY FIX: Added a visible focus indicator for keyboard users. */
+a:focus,
+input:focus,
+textarea:focus {
+    outline: 3px solid #b35900;
+    outline-offset: 2px;
 }
 
 h1,
@@ -35,29 +58,59 @@ img {
     display: block;
     margin: auto;
     width: 300px;
+    max-width: 100%;
 }
 
+/* CSS ERROR FIX: "& width: 100%;" contained an invalid "&" character. Removed it. */
 table {
-    & width: 100%;
+    width: 100%;
 }
 
-table,
-th,
-td {
-    border: 1px solid #FFF;
-    background-color: #FFFF00 border-collapse: collapse;
+caption {
+    font-weight: bold;
     padding: 10px;
 }
 
-th {
-    background-color: #185f80;
-}
+/* CSS ERROR FIX: "background-color: #FFFF00" was missing its semicolon, so it ran into "border-collapse".
+   Added the semicolon. Also changed the yellow background to white and the white border to dark gray so the
+   borders are visible. */
+table,
+th,
+td {
+    border: 1px solid #555;
+    background-color: #fff;
+    border-collapse: collapse;
+    padding: 10px;
+    vertical-align: top;
 }
 
+/* ACCESSIBILITY FIX: Header text was black on #185f80 (low contrast). Set text color to white. */
+th {
+    background-color: #185f80;
+    color: #fff;
+}
+
+/* CSS ERROR FIX: Removed an extra closing curly brace "}" that followed the th rule. */
+
+fieldset {
+    margin-bottom: 20px;
+}
+
+legend {
+    font-family: Georgia, serif;
+    font-weight: bold;
+}
+
+/* ACCESSIBILITY FIX: Footer text and link were dark on #185f80. Set both to white. */
 footer {
     width: 80%;
     margin: auto;
     text-align: center;
     background-color: #185f80;
+    color: #fff;
     padding: 20px;
+}
+
+footer a {
+    color: #fff;
 }
